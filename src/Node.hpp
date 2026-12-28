@@ -5,20 +5,24 @@
 
 struct Node;
 
-struct Edge {
-    Node* target;
+struct Edge
+{
+    Node *target;
     int cost;
     bool closed = false;
 };
 
-struct DijkstraResult {
+struct DijkstraResult
+{
     int destination;
-    int distance;
+    long long distance;
 };
 
-struct Node {
+struct Node
+{
     int number;
     bool visited = false;
+    long long dist = -1;
     DynamicList<Edge> edges;
 
     // Cached distances from this node; valid only if
