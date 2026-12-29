@@ -90,9 +90,40 @@ Edge *Graph::findEdge(Node *from, Node *to) const
     return nullptr;
 }
 
+void Graph::dfsOrder(DynamicList<int> &order)
+{
+    order.clear();
+    if (start_ == nullptr)
+    {
+        return;
+    }
+
+    dfs(start_, order);
+
+    DynamicList<int>::Item *current = order.head();
+    while (current != nullptr)
+    {
+        findNode(current->value)->visited = false;
+        current = current->next;
+    }
+}
+
 void Graph::printDfsOrder()
 {
-    // TODO: space-separated, one line; open edges only; independent runs.
+    DynamicList<int> order;
+    dfsOrder(order);
+
+    DynamicList<int>::Item *current = order.head();
+    while (current != nullptr)
+    {
+        std::cout << current->value;
+        if (current->next != nullptr)
+        {
+            std::cout << " ";
+        }
+        current = current->next;
+    }
+    std::cout << std::endl;
 }
 
 void Graph::printFairMeetingNodes(const DynamicList<int> & /*participants*/)
@@ -118,7 +149,19 @@ void Graph::invalidateDijkstraCache()
     // TODO: bump graphVersion_; stale caches are detected lazily.
 }
 
-void Graph::dfs(Node * /*node*/)
+void Graph::dfs(Node *node, DynamicList<int> &order)
 {
-    // TODO: skip closed edges; reset visited afterwards.
+    node->visited = true;
+    order.pushBack(node->number);
+
+    DynamicList<Edge>::Item *current = node->edges.head();
+    while (current != nullptr)
+    {
+        Edge &edge = current->value;
+        if (!edge.closed && !edge.target->visited)
+        {
+            dfs(edge.target, order);
+        }
+        current = current->next;
+    }
 }

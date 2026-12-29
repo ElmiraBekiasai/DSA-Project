@@ -18,6 +18,7 @@ public:
     const DynamicList<Node *> &nodes() const;
     int version() const;
 
+    void dfsOrder(DynamicList<int> &order);
     void printDfsOrder();
     void printFairMeetingNodes(const DynamicList<int> &participants);
 
@@ -35,7 +36,7 @@ private:
     static constexpr double kScoreTolerance = 1e-9;
 
     Edge *findEdge(Node *from, Node *to) const;
-    void dfs(Node *node);
+    void dfs(Node *node, DynamicList<int> &order);
     void invalidateDijkstraCache();
 
     // TODO: private helpers (visited reset, distance computation).
