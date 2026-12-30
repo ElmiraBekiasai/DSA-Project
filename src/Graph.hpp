@@ -38,6 +38,7 @@ private:
     Edge *findEdge(Node *from, Node *to) const;
     void dfs(Node *node, DynamicList<int> &order);
     void invalidateDijkstraCache();
+    bool setClosed(int a, int b, bool closed);
 
     // TODO: private helpers (visited reset, distance computation).
 };

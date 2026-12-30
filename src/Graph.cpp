@@ -39,25 +39,88 @@ bool Graph::addEdge(int a, int b, int cost)
 
     first->edges.pushBack(Edge{second, cost});
     second->edges.pushBack(Edge{first, cost});
+    invalidateDijkstraCache();
     return true;
 }
 
-bool Graph::updateEdge(int /*a*/, int /*b*/, int /*cost*/)
+bool Graph::removeEdge(int a, int b)
 {
-    // TODO: keep open/closed state; invalidate cache on real change.
-    return false;
+    Node *first = findNode(a);
+    Node *second = findNode(b);
+
+    if (first == nullptr || second == nullptr || findEdge(first, second) == nullptr)
+    {
+        return false;
+    }
+
+    first->edges.removeFirstIf([second](const Edge &edge)
+                               { return edge.target == second; });
+    second->edges.removeFirstIf([first](const Edge &edge)
+                                { return edge.target == first; });
+    invalidateDijkstraCache();
+    return true;
 }
 
-bool Graph::closeEdge(int /*a*/, int /*b*/)
+bool Graph::updateEdge(int a, int b, int cost)
 {
-    // TODO: keep cost; invalidate cache on real change.
-    return false;
+    Node *first = findNode(a);
+    Node *second = findNode(b);
+
+    if (first == nullptr || second == nullptr || cost < 0)
+    {
+        return false;
+    }
+
+    Edge *forward = findEdge(first, second);
+    Edge *backward = findEdge(second, first);
+    if (forward == nullptr || backward == nullptr)
+    {
+        return false;
+    }
+
+    if (forward->cost != cost)
+    {
+        forward->cost = cost;
+        backward->cost = cost;
+        invalidateDijkstraCache();
+    }
+    return true;
 }
 
-bool Graph::openEdge(int /*a*/, int /*b*/)
+bool Graph::closeEdge(int a, int b)
 {
-    // TODO: keep cost; invalidate cache on real change.
-    return false;
+    return setClosed(a, b, true);
+}
+
+bool Graph::openEdge(int a, int b)
+{
+    return setClosed(a, b, false);
+}
+
+bool Graph::setClosed(int a, int b, bool closed)
+{
+    Node *first = findNode(a);
+    Node *second = findNode(b);
+
+    if (first == nullptr || second == nullptr)
+    {
+        return false;
+    }
+
+    Edge *forward = findEdge(first, second);
+    Edge *backward = findEdge(second, first);
+    if (forward == nullptr || backward == nullptr)
+    {
+        return false;
+    }
+
+    if (forward->closed != closed)
+    {
+        forward->closed = closed;
+        backward->closed = closed;
+        invalidateDijkstraCache();
+    }
+    return true;
 }
 
 bool Graph::hasNode(int number) const
@@ -73,6 +136,11 @@ Node *Graph::findNode(int number) const
 const DynamicList<Node *> &Graph::nodes() const
 {
     return nodeList_;
+}
+
+int Graph::version() const
+{
+    return graphVersion_;
 }
 
 Edge *Graph::findEdge(Node *from, Node *to) const
@@ -146,7 +214,7 @@ bool Graph::setWeightedMode(double /*alpha*/)
 
 void Graph::invalidateDijkstraCache()
 {
-    // TODO: bump graphVersion_; stale caches are detected lazily.
+    graphVersion_++;
 }
 
 void Graph::dfs(Node *node, DynamicList<int> &order)
