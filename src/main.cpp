@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 
-#include "Graph.hpp"
+#include "Commands.hpp"
 
 // Input:
 //   <node count> <edge count>
@@ -15,69 +15,61 @@
 //
 // Do not print prompt characters.
 
-int main() {
+static bool loadMap(std::istream &input, Graph &graph)
+{
     int nodeCount = 0;
     int edgeCount = 0;
-    std::cin >> nodeCount >> edgeCount;
-
-    Graph graph;
-
-    for (int i = 0; i < nodeCount; ++i) {
-        int number;
-        std::cin >> number;
-        graph.addNode(number);
-    }
-    for (int i = 0; i < edgeCount; ++i) {
-        int a, b, cost;
-        std::cin >> a >> b >> cost;
-        graph.addEdge(a, b, cost);
+    if (!(input >> nodeCount >> edgeCount) || nodeCount < 0 || edgeCount < 0)
+    {
+        return false;
     }
 
-    // TODO: participant list (DynamicList<int>).
+    for (int i = 0; i < nodeCount; ++i)
+    {
+        int number = 0;
+        if (!(input >> number) || !graph.addNode(number))
+        {
+            return false;
+        }
+    }
+    for (int i = 0; i < edgeCount; ++i)
+    {
+        int a = 0, b = 0, cost = 0;
+        if (!(input >> a >> b >> cost) || !graph.addEdge(a, b, cost))
+        {
+            return false;
+        }
+    }
 
-    std::string command;
-    while (std::cin >> command) {
-        if (command == "exit") {
+    std::string rest;
+    std::getline(input, rest);
+    return rest.find_first_not_of(" \t\r") == std::string::npos;
+}
+
+int main()
+{
+    Commands commands;
+    if (!loadMap(std::cin, commands.graph()))
+    {
+        std::cerr << "invalid map input" << std::endl;
+        return 1;
+    }
+
+    std::string line;
+    while (std::getline(std::cin, line))
+    {
+        CommandResult result = commands.execute(line);
+        if (result.exit)
+        {
             break;
-        } else if (command == "test") {
-            graph.printDfsOrder();
-        } else if (command == "join") {
-            int node;
-            std::cin >> node;
-            // TODO: validate, update participants, print result.
-        } else if (command == "left") {
-            int node;
-            std::cin >> node;
-            // TODO: validate, remove one occurrence, print result.
-        } else if (command == "update") {
-            int u = 0, v = 0, cost = 0;
-            std::cin >> u >> v >> cost;
-            // TODO: validate parsing; on success print result.
-            graph.updateEdge(u, v, cost);
-        } else if (command == "close") {
-            int u = 0, v = 0;
-            std::cin >> u >> v;
-            // TODO
-            graph.closeEdge(u, v);
-        } else if (command == "open") {
-            int u = 0, v = 0;
-            std::cin >> u >> v;
-            // TODO
-            graph.openEdge(u, v);
-        } else if (command == "mode") {
-            std::string mode;
-            std::cin >> mode;
-            if (mode == "fair") {
-                graph.setFairMode();
-                // TODO: print result
-            } else if (mode == "weighted") {
-                double alpha = 0.0;
-                std::cin >> alpha;
-                // TODO: validate parsing; on success print result.
-                graph.setWeightedMode(alpha);
-            } else {
-                /* TODO: add, remove, unknown command */
-            }
+        }
+        if (!result.error.empty())
+        {
+            std::cerr << result.error << std::endl;
+        }
+        if (result.hasOutput)
+        {
+            std::cout << result.output << std::endl;
         }
     }
     return 0;
