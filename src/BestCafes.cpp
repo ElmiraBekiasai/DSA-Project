@@ -78,3 +78,52 @@ long long getDistance(Node *source, int destination)
     }
     return -1;
 }
+
+double cafeScore(Graph &graph, const DynamicList<int> &members, int cafe, double alpha)
+{
+    DynamicList<long long> distances;
+    DynamicList<int>::Item *member = members.head();
+    while (member != nullptr)
+    {
+        long long distance = getDistance(graph.findNode(member->value), cafe);
+        if (distance == -1)
+        {
+            return -1;
+        }
+        distances.pushBack(distance);
+        member = member->next;
+    }
+
+    double sum = 0;
+    double differenceSum = 0;
+    int pairs = 0;
+
+    DynamicList<long long>::Item *first = distances.head();
+    while (first != nullptr)
+    {
+        sum = sum + first->value;
+
+        DynamicList<long long>::Item *second = first->next;
+        while (second != nullptr)
+        {
+            long long difference = first->value - second->value;
+            if (difference < 0)
+            {
+                difference = -difference;
+            }
+            differenceSum = differenceSum + difference;
+            pairs++;
+            second = second->next;
+        }
+        first = first->next;
+    }
+
+    double average = sum / distances.size();
+    double fair = 0;
+    if (pairs > 0)
+    {
+        fair = differenceSum / pairs;
+    }
+
+    return alpha * fair + (1 - alpha) * average;
+}
