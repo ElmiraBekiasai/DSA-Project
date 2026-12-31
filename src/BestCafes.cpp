@@ -127,3 +127,71 @@ double cafeScore(Graph &graph, const DynamicList<int> &members, int cafe, double
 
     return alpha * fair + (1 - alpha) * average;
 }
+
+void sortList(DynamicList<int> &list)
+{
+    DynamicList<int>::Item *first = list.head();
+    while (first != nullptr)
+    {
+        DynamicList<int>::Item *second = first->next;
+        while (second != nullptr)
+        {
+            if (second->value < first->value)
+            {
+                int temp = first->value;
+                first->value = second->value;
+                second->value = temp;
+            }
+            second = second->next;
+        }
+        first = first->next;
+    }
+}
+
+void bestCafes(Graph &graph, const DynamicList<int> &members, double alpha, DynamicList<int> &result)
+{
+    result.clear();
+    if (members.isEmpty())
+    {
+        return;
+    }
+
+    DynamicList<int>::Item *member = members.head();
+    while (member != nullptr)
+    {
+        Node *source = graph.findNode(member->value);
+        if (source->dijkstraCacheVersion != graph.version())
+        {
+            dijkstra(graph, source);
+        }
+        member = member->next;
+    }
+
+    double best = -1;
+    DynamicList<Node *>::Item *cafe = graph.nodes().head();
+    while (cafe != nullptr)
+    {
+        double score = cafeScore(graph, members, cafe->value->number, alpha);
+        if (score != -1)
+        {
+            if (best == -1 || score < best)
+            {
+                best = score;
+            }
+        }
+        cafe = cafe->next;
+    }
+
+    cafe = graph.nodes().head();
+    while (cafe != nullptr)
+    {
+        double score = cafeScore(graph, members, cafe->value->number, alpha);
+        if (score != -1 && score - best <= 0.000001)
+        {
+            result.pushBack(cafe->value->number);
+        }
+        cafe = cafe->next;
+    }
+
+    sortList(result);
+}
