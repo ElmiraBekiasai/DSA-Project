@@ -12,10 +12,21 @@ struct CommandResult
     bool exit = false;
 };
 
+struct Street
+{
+    int u;
+    int v;
+    int cost;
+    bool closed;
+};
+
 class Commands
 {
 public:
+    bool loadMap(std::istream &input, std::string &error);
     CommandResult execute(const std::string &line);
+    void nodeIds(DynamicList<int> &ids) const;
+    void edges(DynamicList<Street> &streets) const;
     Graph &graph();
     const DynamicList<int> &members() const;
 
@@ -24,6 +35,7 @@ private:
     DynamicList<int> members_;
     double alpha_ = 1.0;
 
+    bool readInt(std::istream &input, int &value) const;
     void joinCommand(const std::string &node, CommandResult &result);
     void leftCommand(const std::string &node, CommandResult &result);
     void modeCommand(const std::string &name, const std::string &value, CommandResult &result);

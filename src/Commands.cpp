@@ -3,6 +3,96 @@
 
 void bestCafes(Graph &graph, const DynamicList<int> &members, double alpha, DynamicList<int> &result);
 
+bool Commands::loadMap(std::istream &input, std::string &error)
+{
+    if (!graph_.nodes().isEmpty())
+    {
+        error = "map is already loaded";
+        return false;
+    }
+
+    int nodeCount = 0, edgeCount = 0;
+    if (!readInt(input, nodeCount) || !readInt(input, edgeCount) || nodeCount < 0 || edgeCount < 0)
+    {
+        error = "invalid node or edge count";
+        return false;
+    }
+
+    for (int i = 0; i < nodeCount; i++)
+    {
+        int number = 0;
+        if (!readInt(input, number) || !graph_.addNode(number))
+        {
+            error = "invalid cafe number";
+            return false;
+        }
+    }
+
+    for (int i = 0; i < edgeCount; i++)
+    {
+        int a = 0, b = 0, cost = 0;
+        if (!readInt(input, a) || !readInt(input, b) || !readInt(input, cost) || !graph_.addEdge(a, b, cost))
+        {
+            error = "invalid street";
+            return false;
+        }
+    }
+
+    std::string rest;
+    std::getline(input, rest);
+    if (rest.find_first_not_of(" \t\r") != std::string::npos)
+    {
+        error = "extra data after map";
+        return false;
+    }
+    return true;
+}
+
+void Commands::nodeIds(DynamicList<int> &ids) const
+{
+    ids.clear();
+    DynamicList<Node *>::Item *current = graph_.nodes().head();
+
+    while (current != nullptr)
+    {
+        ids.pushBack(current->value->number);
+        current = current->next;
+    }
+}
+
+void Commands::edges(DynamicList<Street> &streets) const
+{
+    streets.clear();
+    DynamicList<Node *>::Item *current = graph_.nodes().head();
+
+    while (current != nullptr)
+    {
+        Node *node = current->value;
+        DynamicList<Edge>::Item *item = node->edges.head();
+
+        while (item != nullptr)
+        {
+            Edge edge = item->value;
+            if (node->number < edge.target->number)
+            {
+                streets.pushBack(Street{node->number, edge.target->number, edge.cost, edge.closed});
+            }
+            item = item->next;
+        }
+        current = current->next;
+    }
+}
+
+bool Commands::readInt(std::istream &input, int &value) const
+{
+    std::string word;
+    if (!(input >> word))
+    {
+        return false;
+    }
+    return toInt(word, value);
+}
+
 CommandResult Commands::execute(const std::string &line)
 {
     CommandResult result;
