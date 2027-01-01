@@ -3,7 +3,7 @@
 
 #include <QMainWindow>
 #include "Commands.hpp"
-
+#include <QGraphicsScene>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -26,5 +26,15 @@ private:
     void onLoadMapButtonClicked();
     void onExecuteButtonClicked();
     Commands* commands_ = nullptr;
+    QGraphicsScene* scene;
+    void drawGraph();
+    struct DrawnNode
+    {
+        int number;
+        double x;
+        double y;
+        QGraphicsEllipseItem* circle ;
+    };
+    DynamicList<DrawnNode> drawnNodes;
 };
 #endif // MAINWINDOW_H

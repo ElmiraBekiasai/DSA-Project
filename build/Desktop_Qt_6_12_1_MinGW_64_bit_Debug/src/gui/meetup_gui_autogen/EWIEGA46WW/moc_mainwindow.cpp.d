@@ -143,6 +143,7 @@ C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/meetup_gui
   C:/Qt/6.12.1/mingw_64/include/QtGui/qkeysequence.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qpaintdevice.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qpalette.h \
+  C:/Qt/6.12.1/mingw_64/include/QtGui/qpen.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qpixelformat.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qpixmap.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qpolygon.h \
@@ -155,7 +156,9 @@ C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/meetup_gui
   C:/Qt/6.12.1/mingw_64/include/QtGui/qtransform.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.12.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+  C:/Qt/6.12.1/mingw_64/include/QtWidgets/QGraphicsScene \
   C:/Qt/6.12.1/mingw_64/include/QtWidgets/QMainWindow \
+  C:/Qt/6.12.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
   C:/Qt/6.12.1/mingw_64/include/QtWidgets/qmainwindow.h \
   C:/Qt/6.12.1/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/Qt/6.12.1/mingw_64/include/QtWidgets/qtabwidget.h \

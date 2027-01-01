@@ -144,6 +144,7 @@ C:/git/DSA-Project/src/gui/mainwindow.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qkeysequence.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qpaintdevice.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qpalette.h
+ mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qpen.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qpixelformat.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qpixmap.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qpolygon.h
@@ -156,7 +157,9 @@ C:/git/DSA-Project/src/gui/mainwindow.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qtransform.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qwindowdefs.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtGui/qwindowdefs_win.h
+ mdp:C:/Qt/6.12.1/mingw_64/include/QtWidgets/QGraphicsScene
  mdp:C:/Qt/6.12.1/mingw_64/include/QtWidgets/QMainWindow
+ mdp:C:/Qt/6.12.1/mingw_64/include/QtWidgets/qgraphicsscene.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtWidgets/qmainwindow.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtWidgets/qsizepolicy.h
  mdp:C:/Qt/6.12.1/mingw_64/include/QtWidgets/qtabwidget.h
