@@ -1,0 +1,115 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.10"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1
+					]
+				},
+				{
+					"build" : "src/gui",
+					"jsonFile" : "directory-src.gui-Debug-127846aa570c1dd3fdd1.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 0,
+					"source" : "src/gui",
+					"targetIndexes" : 
+					[
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0,
+						1
+					],
+					"name" : "MeetupStarter",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "meetup::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-meetup-Debug-f7804a0db768a11e1d65.json",
+					"name" : "meetup",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "meetup_core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-meetup_core-Debug-e74af854a988ad014922.json",
+					"name" : "meetup_core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "meetup_gui::@7675e61a69a6135e3026",
+					"jsonFile" : "target-meetup_gui-Debug-df005a1f20b5f0096645.json",
+					"name" : "meetup_gui",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "meetup_gui_autogen::@7675e61a69a6135e3026",
+					"jsonFile" : "target-meetup_gui_autogen-Debug-59e9769dc6b6db1319b6.json",
+					"name" : "meetup_gui_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "meetup_gui_autogen_timestamp_deps::@7675e61a69a6135e3026",
+					"jsonFile" : "target-meetup_gui_autogen_timestamp_deps-Debug-d3e8dc947260d6afdffc.json",
+					"name" : "meetup_gui_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug",
+		"source" : "C:/git/DSA-Project"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

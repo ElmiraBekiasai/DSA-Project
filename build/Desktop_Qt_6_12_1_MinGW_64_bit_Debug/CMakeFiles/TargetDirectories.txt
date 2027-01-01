@@ -1,0 +1,9 @@
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/meetup_core.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/meetup.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/edit_cache.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/CMakeFiles/rebuild_cache.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/CMakeFiles/meetup_gui.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/CMakeFiles/edit_cache.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/CMakeFiles/rebuild_cache.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/CMakeFiles/meetup_gui_autogen_timestamp_deps.dir
+C:/git/DSA-Project/build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/CMakeFiles/meetup_gui_autogen.dir
