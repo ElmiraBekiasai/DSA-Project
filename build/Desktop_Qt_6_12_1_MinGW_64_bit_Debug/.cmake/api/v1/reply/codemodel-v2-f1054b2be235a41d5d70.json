@@ -66,21 +66,21 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "meetup::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-meetup-Debug-01d0419d3ebf221435ed.json",
+					"jsonFile" : "target-meetup-Debug-f7804a0db768a11e1d65.json",
 					"name" : "meetup",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 0,
 					"id" : "meetup_core::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-meetup_core-Debug-6270cf9d1f95e1a68df8.json",
+					"jsonFile" : "target-meetup_core-Debug-e74af854a988ad014922.json",
 					"name" : "meetup_core",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "meetup_gui::@7675e61a69a6135e3026",
-					"jsonFile" : "target-meetup_gui-Debug-893b6ac25c31a424705d.json",
+					"jsonFile" : "target-meetup_gui-Debug-684a15556c6babbfbbb7.json",
 					"name" : "meetup_gui",
 					"projectIndex" : 0
 				},

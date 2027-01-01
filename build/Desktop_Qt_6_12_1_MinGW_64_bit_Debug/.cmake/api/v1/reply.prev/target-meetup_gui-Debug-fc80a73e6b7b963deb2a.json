@@ -20,8 +20,7 @@
 			"find_package",
 			"find_dependency",
 			"_qt_internal_find_qt_dependencies",
-			"add_compile_definitions",
-			"project"
+			"target_sources"
 		],
 		"files" : 
 		[
@@ -39,9 +38,7 @@
 			"C:/Qt/6.12.1/mingw_64/lib/cmake/Qt6EntryPointPrivate/Qt6EntryPointPrivateConfig.cmake",
 			"C:/Qt/6.12.1/mingw_64/lib/cmake/Qt6Core/Qt6CoreDependencies.cmake",
 			"C:/Qt/6.12.1/mingw_64/lib/cmake/Qt6Gui/Qt6GuiTargets.cmake",
-			"C:/Qt/6.12.1/mingw_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake",
-			"build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake",
-			"CMakeLists.txt"
+			"C:/Qt/6.12.1/mingw_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake"
 		],
 		"nodes" : 
 		[
@@ -57,7 +54,7 @@
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 14,
+				"line" : 21,
 				"parent" : 0
 			},
 			{
@@ -261,23 +258,10 @@
 				"parent" : 38
 			},
 			{
-				"file" : 16
-			},
-			{
-				"command" : 8,
-				"file" : 16,
-				"line" : 2,
-				"parent" : 40
-			},
-			{
-				"file" : 15,
-				"parent" : 41
-			},
-			{
 				"command" : 7,
-				"file" : 15,
-				"line" : 88,
-				"parent" : 42
+				"file" : 0,
+				"line" : 13,
+				"parent" : 0
 			}
 		]
 	},
@@ -307,10 +291,6 @@
 				{
 					"backtrace" : 2,
 					"define" : "QT_NEEDS_QMAIN"
-				},
-				{
-					"backtrace" : 43,
-					"define" : "QT_QML_DEBUG"
 				},
 				{
 					"backtrace" : 2,
@@ -391,22 +371,23 @@
 			[
 				0,
 				1,
-				2
+				2,
+				8
 			]
 		}
 	],
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 2,
-			"id" : "meetup_core::@6890427a1f51a3e7e1df"
+			"id" : "meetup_gui_autogen_timestamp_deps::@7675e61a69a6135e3026"
 		},
 		{
 			"backtrace" : 0,
 			"id" : "meetup_gui_autogen::@7675e61a69a6135e3026"
 		},
 		{
-			"id" : "meetup_gui_autogen_timestamp_deps::@7675e61a69a6135e3026"
+			"backtrace" : 2,
+			"id" : "meetup_core::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "meetup_gui::@7675e61a69a6135e3026",
@@ -509,7 +490,8 @@
 			[
 				0,
 				1,
-				2
+				2,
+				8
 			]
 		},
 		{
@@ -517,7 +499,7 @@
 			"sourceIndexes" : 
 			[
 				3,
-				5
+				6
 			]
 		},
 		{
@@ -525,14 +507,16 @@
 			"sourceIndexes" : 
 			[
 				4,
-				6
+				5,
+				7
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				7
+				9,
+				10
 			]
 		}
 	],
@@ -568,6 +552,11 @@
 			"sourceGroupIndex" : 2
 		},
 		{
+			"backtrace" : 40,
+			"path" : "src/gui/resources.qrc",
+			"sourceGroupIndex" : 2
+		},
+		{
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/meetup_gui_autogen/include/ui_mainwindow.h",
@@ -581,8 +570,21 @@
 		},
 		{
 			"backtrace" : 0,
+			"compileGroupIndex" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/meetup_gui_autogen/EWIEGA46WW/qrc_resources.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/meetup_gui_autogen/timestamp.rule",
+			"sourceGroupIndex" : 3
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_12_1_MinGW_64_bit_Debug/src/gui/meetup_gui_autogen/EWIEGA46WW/qrc_resources.cpp.rule",
 			"sourceGroupIndex" : 3
 		}
 	],

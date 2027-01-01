@@ -1225,6 +1225,9 @@
 		{
 			"isExternal" : true,
 			"path" : "C:/Qt/6.12.1/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsVersionlessAliasTargets.cmake"
+		},
+		{
+			"path" : "src/gui/resources.qrc"
 		}
 	],
 	"kind" : "cmakeFiles",

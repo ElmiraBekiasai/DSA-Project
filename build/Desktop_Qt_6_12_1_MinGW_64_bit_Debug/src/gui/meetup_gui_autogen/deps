@@ -585,5 +585,6 @@ meetup_gui_autogen/timestamp: \
 	C:/git/DSA-Project/src/gui/main_gui.cpp \
 	C:/git/DSA-Project/src/gui/mainwindow.cpp \
 	C:/git/DSA-Project/src/gui/mainwindow.h \
+	C:/git/DSA-Project/src/gui/resources.qrc \
 	C:/git/DSA-Project/src/gui/mainwindow.ui \
 	C:/Qt/Tools/CMake_64/bin/cmake.exe
