@@ -11,6 +11,8 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QGraphicsPathItem>
+#include <QGraphicsLineItem>
+#include <QGraphicsRectItem>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -109,11 +111,7 @@ void MainWindow::drawGraph()
         textPath.addText(0, 0, font, QString::number(current->value));
         QRectF bounds = textPath.boundingRect();
         QGraphicsPathItem *numberText =scene->addPath(textPath,QPen(Qt::NoPen),QBrush(Qt::white));
-
-        numberText->setPos(
-            x - bounds.center().x(),
-            y - bounds.center().y()
-            );
+        numberText->setPos(x - bounds.center().x(), y - bounds.center().y());
         circle->setZValue(1);
         numberText->setZValue(2);
         DrawnNode currentDrawnNode;
@@ -125,9 +123,62 @@ void MainWindow::drawGraph()
         i++;
         current = current->next;
     }
+    drawStreets();
     double extent = radius + nodeRadius + 45;
     if (extent < 200)
         extent = 200;
     scene->setSceneRect(-extent , -extent , extent * 2 , extent * 2);
     ui -> graphView -> fitInView(scene->sceneRect() , Qt::KeepAspectRatio);
+}
+
+MainWindow::DrawnNode* MainWindow::findDrawnNode(int number)
+{
+    DynamicList<DrawnNode>::Item* current = drawnNodes.head();
+    while(current != nullptr)
+    {
+        if (current->value.number == number)
+            return &current->value;
+        current = current->next;
+    }
+    return nullptr;
+}
+
+void MainWindow::drawStreets()
+{
+    DynamicList<Street> streets;
+    commands_->edges(streets);
+    DynamicList<Street>::Item* current = streets.head();
+    while(current != nullptr)
+    {
+        Street street = current->value;
+        DrawnNode* from = findDrawnNode(street.u);
+        DrawnNode* to = findDrawnNode(street.v);
+        if (from!=nullptr && to!=nullptr)
+        {
+            QPen pen(QColor(166 , 145 , 124));
+            pen.setWidthF(2.5);
+            if (street.closed)
+            {
+                pen.setColor(QColor(184 , 88 , 80));
+                pen.setStyle(Qt::DashLine);
+            }
+            QGraphicsLineItem* line = scene -> addLine(from->x , from->y , to->x , to->y , pen);
+            line->setZValue(-2);
+            double labelX = from->x + (to->x - from->x)*0.45;
+            double labelY = from->y + (to->y - from->y)*0.45;
+            QFont weightFont("Segoe UI");
+            weightFont.setPixelSize(14);
+            weightFont.setBold(true);
+            QPainterPath weightPath;
+            weightPath.addText(0 , 0 , weightFont , QString::number(street.cost));
+            QRectF bounds = weightPath.boundingRect();
+            QGraphicsRectItem* background = scene->addRect(labelX - bounds.width() / 2 - 5, labelY - bounds.height() / 2 - 4, bounds.width() + 10, bounds.height() + 8, QPen(Qt::NoPen), QBrush(Qt::white)
+            );
+            background->setZValue(-1);
+            QGraphicsPathItem* weightText = scene->addPath(weightPath, QPen(Qt::NoPen), QBrush(pen.color()));
+            weightText->setPos(labelX - bounds.center().x(), labelY - bounds.center().y());
+            weightText->setZValue(0);
+        }
+        current = current->next;
+    }
 }

@@ -36,5 +36,7 @@ private:
         QGraphicsEllipseItem* circle ;
     };
     DynamicList<DrawnNode> drawnNodes;
+    DrawnNode* findDrawnNode(int number);
+    void drawStreets();
 };
 #endif // MAINWINDOW_H
